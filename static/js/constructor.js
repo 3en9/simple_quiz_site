@@ -10,6 +10,12 @@ function addQuestion() {
         <h3>Вопрос ${questionCount}</h3>
         <textarea placeholder="Текст вопроса" style="width: 100%; height: 60px; padding: 10px; margin: 10px 0;"></textarea>
         
+        <div style="display: flex; align-items: center; margin: 10px 0;">
+            <label style="margin-right: 10px;">Вес вопроса:</label>
+            <input type="number" class="question-weight" value="1" min="1" max="10" style="width: 80px; padding: 5px;">
+            <span style="margin-left: 5px; color: #666;">(1-10 баллов)</span>
+        </div>
+        
         <h4>Варианты ответов:</h4>
         <div class="options-container">
             <div class="option-row">
@@ -83,6 +89,9 @@ function generateJSON() {
         const textarea = block.querySelector('textarea');
         const questionText = textarea ? textarea.value : '';
         
+        const weightInput = block.querySelector('.question-weight');
+        const weight = weightInput ? parseInt(weightInput.value) : 1;
+        
         const options = [];
         let correct = -1;
 
@@ -103,7 +112,8 @@ function generateJSON() {
             testData.questions.push({
                 text: questionText,
                 options: options,
-                correct: correct
+                correct: correct,
+                weight: weight
             });
         }
     });

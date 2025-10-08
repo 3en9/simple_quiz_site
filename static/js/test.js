@@ -41,7 +41,7 @@ function showAllQuestions() {
     testData.questions.forEach((question, index) => {
         // Заголовок вопроса
         const questionTitle = document.createElement('h3');
-        questionTitle.textContent = `Вопрос ${index + 1}:`;
+        questionTitle.textContent = `Вопрос ${index + 1} (${question.weight} балл):`;
         questionTitle.style.marginTop = '20px';
         questionTitle.style.color = '#2c3e50';
         optionsContainer.appendChild(questionTitle);
@@ -79,7 +79,6 @@ function showAllQuestions() {
 }
 
 function finishTest() {
-    // Проверяем, все ли вопросы отвечены
     const unanswered = userAnswers.filter(answer => answer === null).length;
     
     if (unanswered > 0) {
@@ -88,12 +87,22 @@ function finishTest() {
         }
     }
     
-    const correctAnswers = userAnswers.reduce((count, answer, index) => {
-        return count + (answer === testData.questions[index].correct ? 1 : 0);
-    }, 0);
+    let totalWeight = 0;
+    let earnedWeight = 0;
+    let correctAnswersCount = 0;
     
-    const score = Math.round((correctAnswers / testData.questions.length) * 100);
+    testData.questions.forEach((question, index) => {
+        const weight = question.weight || 1;
+        totalWeight += weight;
+        
+        if (userAnswers[index] === question.correct) {
+            earnedWeight += weight;
+            correctAnswersCount++;
+        }
+    });
     
-    alert(`${userName}, тест завершен!\nПравильных ответов: ${correctAnswers} из ${testData.questions.length}\nРезультат: ${score}%`);
+    const score = Math.round((earnedWeight / totalWeight) * 100);
+    
+    alert(`${userName}, тест завершен!\n\nПравильных ответов: ${correctAnswersCount} из ${testData.questions.length}\nНабрано баллов: ${earnedWeight} из ${totalWeight}\nРезультат: ${score}%`);
     window.location.href = '/';
 }
